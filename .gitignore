@@ -1,0 +1,16 @@
+.DS_Store
+.env
+.env.local
+.env.*.local
+
+node_modules/
+dist/
+coverage/
+
+memory-db/
+workspace/
+
+*.log
+*.tgz
+*.zip
+*.tsbuildinfo

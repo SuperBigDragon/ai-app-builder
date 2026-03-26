@@ -1,0 +1,39 @@
+{
+  "electron-react-ts": {
+    "name": "Electron + React + TypeScript",
+    "steps": ["创建项目", "安装 Electron", "编写主进程", "编写渲染进程", "安装依赖", "构建", "打包"],
+    "dependencies": ["electron", "react", "react-dom", "typescript", "vite", "electron-builder"],
+    "scripts": {
+      "dev": "vite",
+      "build": "tsc && vite build",
+      "package": "electron-builder"
+    }
+  },
+  "electron-app": {
+    "name": "纯 Electron 应用",
+    "steps": ["创建项目", "安装 Electron", "编写主进程", "编写渲染进程", "安装依赖", "构建", "打包"],
+    "dependencies": ["electron", "electron-builder"],
+    "scripts": {
+      "start": "electron .",
+      "package": "electron-builder"
+    }
+  },
+  "web-app": {
+    "name": "Web 应用",
+    "steps": ["创建项目", "安装依赖", "编写代码", "配置路由", "构建", "打包"],
+    "dependencies": ["react", "react-dom", "typescript", "vite"],
+    "scripts": {
+      "dev": "vite",
+      "build": "tsc && vite build"
+    }
+  },
+  "react-native": {
+    "name": "React Native Android 应用",
+    "steps": ["创建项目", "配置 Gradle", "编写 UI", "编写逻辑", "构建 APK"],
+    "dependencies": ["react-native", "@react-native-community/cli"],
+    "scripts": {
+      "android": "react-native run-android",
+      "build": "cd android && ./gradlew assembleRelease"
+    }
+  }
+}
