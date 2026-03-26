@@ -1,6 +1,8 @@
-# AI Agent
+# AI App Builder
 
-自主式 AI 开发者 Agent，从自然语言需求出发，完成应用规格解析、任务规划、代码生成、命令执行、自愈修复与界面验证，最终产出可运行的软件项目。
+把一句需求变成可运行应用的 AI 开发工具。
+
+它会从自然语言需求出发，完成应用规格解析、任务规划、代码生成、命令执行、自愈修复与界面验证，最终产出可运行的软件项目。
 
 ## 核心能力
 
@@ -55,11 +57,11 @@ npm start
 
 ## 运行时目录
 
-程序运行时会在用户目录下使用 `~/.ai-agent/` 存放数据：
+程序运行时会在用户目录下使用 `~/.ai-app-builder/` 存放数据：
 
-- `~/.ai-agent/memory`: 记忆数据
-- `~/.ai-agent/config/default-templates.json`: 模板配置
-- `~/.ai-agent/projects`: 生成项目输出目录
+- `~/.ai-app-builder/memory`: 记忆数据
+- `~/.ai-app-builder/config/default-templates.json`: 模板配置
+- `~/.ai-app-builder/projects`: 生成项目输出目录
 
 ## 常用脚本
 

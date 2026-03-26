@@ -8,7 +8,9 @@ import * as os from 'os';
 import { AnthropicLLM } from './llm/anthropic';
 import type { AppSpec } from './llm/anthropic';
 import { createAdapter } from './platform';
-import { MemoryManager } from './core/memory-manager';
+import type { BasePlatformAdapter } from './platform';
+import { FileMemoryService } from './memory';
+import type { MemoryService } from './memory';
 import { IntentParser } from './core/intent-parser';
 import { TaskPlanner } from './core/task-planner';
 import { ExecutionEngine } from './core/execution-engine';
@@ -24,8 +26,8 @@ dotenv.config();
 
 // ─── 常量配置 ──────────────────────────────────────────────────────────────────
 
-/** AI Agent 的工作根目录（用于存放记忆数据库和生成的项目） */
-const AGENT_HOME = path.join(os.homedir(), '.ai-agent');
+/** AI App Builder 的工作根目录（用于存放记忆数据库和生成的项目） */
+const AGENT_HOME = path.join(os.homedir(), '.ai-app-builder');
 
 /** 内存数据库路径 */
 const MEMORY_DB_PATH = path.join(AGENT_HOME, 'memory');
@@ -36,12 +38,18 @@ const TEMPLATES_PATH = path.join(AGENT_HOME, 'config', 'default-templates.json')
 /** 生成项目的根目录 */
 const PROJECTS_ROOT = path.join(AGENT_HOME, 'projects');
 
-// ─── AI Agent 主类 ────────────────────────────────────────────────────────────
+// ─── AI App Builder 主类 ─────────────────────────────────────────────────────
+
+interface AgentDependencies {
+  llm?: AnthropicLLM;
+  adapter?: BasePlatformAdapter;
+  memory?: MemoryService;
+}
 
 class AIAgent {
   private llm: AnthropicLLM;
-  private adapter: ReturnType<typeof createAdapter>;
-  private memory: MemoryManager;
+  private adapter: BasePlatformAdapter;
+  private memory: MemoryService;
   private intentParser: IntentParser;
   private taskPlanner: TaskPlanner;
   private executionEngine: ExecutionEngine;
@@ -51,12 +59,12 @@ class AIAgent {
   private fileOps: FileOperations;
   private packageBuilder: PackageBuilder;
 
-  constructor() {
+  constructor(dependencies: AgentDependencies = {}) {
     // ── 初始化 LLM 客户端 ────────────────────────────────────────────────────
-    this.llm = new AnthropicLLM(process.env.ANTHROPIC_API_KEY);
+    this.llm = dependencies.llm ?? new AnthropicLLM(process.env.ANTHROPIC_API_KEY);
 
     // ── 初始化平台适配器（自动检测当前操作系统）────────────────────────────
-    this.adapter = createAdapter();
+    this.adapter = dependencies.adapter ?? createAdapter();
 
     // ── 初始化工具层 ─────────────────────────────────────────────────────────
     this.shellExecutor = new ShellExecutor(PROJECTS_ROOT);
@@ -64,8 +72,8 @@ class AIAgent {
     this.packageBuilder = new PackageBuilder(this.shellExecutor, this.fileOps);
     this.codeGenerator = new CodeGenerator(this.llm, this.fileOps);
 
-    // ── 初始化记忆管理器 ─────────────────────────────────────────────────────
-    this.memory = new MemoryManager(MEMORY_DB_PATH);
+    // ── 初始化记忆服务（默认使用本地文件实现）───────────────────────────────
+    this.memory = dependencies.memory ?? new FileMemoryService(MEMORY_DB_PATH);
 
     // ── 初始化核心处理层 ─────────────────────────────────────────────────────
     this.intentParser = new IntentParser(this.llm);
@@ -381,9 +389,9 @@ class AIAgent {
 async function main(): Promise<void> {
   // 打印欢迎横幅
   console.log(chalk.cyan('╔══════════════════════════════════════════╗'));
-  console.log(chalk.cyan('║   AI Agent - 端到端应用开发助手           ║'));
+  console.log(chalk.cyan('║   AI App Builder                        ║'));
+  console.log(chalk.cyan('║   把一句需求变成可运行应用               ║'));
   console.log(chalk.cyan('║   模型: claude-opus-4-6                  ║'));
-  console.log(chalk.cyan('║   输入您的需求，AI 将自动生成完整应用     ║'));
   console.log(chalk.cyan('╚══════════════════════════════════════════╝'));
 
   // 检查 API Key
@@ -399,8 +407,8 @@ async function main(): Promise<void> {
   }
 
   // 确保工作目录存在
-  await fs.ensureDir(path.join(os.homedir(), '.ai-agent', 'projects'));
-  await fs.ensureDir(path.join(os.homedir(), '.ai-agent', 'memory'));
+  await fs.ensureDir(path.join(os.homedir(), '.ai-app-builder', 'projects'));
+  await fs.ensureDir(path.join(os.homedir(), '.ai-app-builder', 'memory'));
 
   // 初始化 Agent
   let agent: AIAgent;
@@ -413,7 +421,7 @@ async function main(): Promise<void> {
 
   console.log(
     chalk.gray(
-      '\n  项目将生成到: ' + path.join(os.homedir(), '.ai-agent', 'projects')
+      '\n  项目将生成到: ' + path.join(os.homedir(), '.ai-app-builder', 'projects')
     )
   );
   console.log(chalk.gray('  输入 exit 或按 Ctrl+C 退出\n'));

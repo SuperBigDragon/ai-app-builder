@@ -89,7 +89,7 @@ export class CodeGenerator {
         'package:linux': 'npm run build && electron-builder --linux',
       },
       keywords: [],
-      author: 'AI Agent',
+      author: 'AI App Builder',
       license: 'MIT',
       dependencies: {
         react: '^18.2.0',
@@ -109,7 +109,7 @@ export class CodeGenerator {
         'wait-on': '^7.2.0',
       },
       build: {
-        appId: `com.ai-agent.${appNameSlug}`,
+        appId: `com.aiappbuilder.${appNameSlug}`,
         productName: spec.display_name,
         directories: {
           output: 'release',
@@ -210,9 +210,9 @@ export class CodeGenerator {
 
     const config = {
       $schema: 'https://raw.githubusercontent.com/electron-userland/electron-builder/master/packages/app-builder-lib/scheme.json',
-      appId: `com.ai-agent.${appNameSlug}`,
+      appId: `com.aiappbuilder.${appNameSlug}`,
       productName: spec.display_name,
-      copyright: `Copyright © 2024 AI Agent`,
+      copyright: `Copyright © 2026 AI App Builder`,
       directories: {
         output: 'release/${version}',
       },

@@ -8,7 +8,7 @@ export class IntentParser {
   /**
    * 解析用户自然语言输入，返回结构化的 AppSpec
    * @param userInput  用户原始需求描述
-   * @param memoryContext 可选的历史上下文摘要（来自 MemoryManager.getWorkingMemory()）
+   * @param memoryContext 可选的历史上下文摘要（来自 MemoryService.getWorkingMemory()）
    */
   async parse(userInput: string, memoryContext?: string): Promise<AppSpec> {
     // 构造系统提示词

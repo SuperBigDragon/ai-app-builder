@@ -1,6 +1,6 @@
 import type { TaskStep, LLMInterface, AppSpec } from '../llm/anthropic';
+import type { MemoryService } from '../memory';
 import type { BasePlatformAdapter, ShellResult } from '../platform/base-adapter';
-import { MemoryManager } from './memory-manager';
 import { VisionVerifier } from './vision-verifier';
 import * as fs from 'fs-extra';
 import * as path from 'path';
@@ -33,7 +33,7 @@ export class ExecutionEngine {
   constructor(
     private llm: LLMInterface,
     private adapter: BasePlatformAdapter,
-    private memory: MemoryManager,
+    private memory: MemoryService,
     private verifier: VisionVerifier,
     options: { maxRetries?: number } = {}
   ) {
