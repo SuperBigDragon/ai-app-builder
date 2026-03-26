@@ -1,92 +1,92 @@
 # AI App Builder
 
-把一句需求变成可运行应用的 AI 开发工具。
+Turn a single requirement into a runnable app with AI.
 
-它会从自然语言需求出发，完成应用规格解析、任务规划、代码生成、命令执行、自愈修复与界面验证，最终产出可运行的软件项目。
+AI App Builder takes a natural-language request and walks through spec generation, task planning, code generation, command execution, self-healing, and UI verification to produce a runnable software project.
 
-## 适合什么场景
+## Good Fit For
 
-- 想快速把产品想法变成可运行原型
-- 想从一句自然语言需求直接生成应用项目
-- 想把“需求解析 → 代码生成 → 构建验证”串成一条自动化流程
+- Quickly turning a product idea into a working prototype
+- Generating an application project directly from a single natural-language requirement
+- Automating the full flow from requirement parsing to code generation and build validation
 
-## 示例
+## Example
 
-输入一句需求：
+Give it a requirement such as:
 
 ```text
-做一个支持任务添加、完成和筛选的桌面待办事项应用
+Build a desktop todo app that supports adding, completing, and filtering tasks.
 ```
 
-AI App Builder 会尝试自动完成：
+AI App Builder will try to:
 
-- 解析应用规格与功能列表
-- 规划项目结构和执行步骤
-- 生成代码与配置文件
-- 执行构建命令
-- 在失败时进行自愈修复
-- 通过截图验证界面结果
+- Derive a structured app spec and feature list
+- Plan the project structure and execution steps
+- Generate code and configuration files
+- Run build commands
+- Self-heal when commands fail
+- Verify the result through screenshots
 
-## 核心能力
+## Core Capabilities
 
-- 将用户需求解析为结构化 `AppSpec`
-- 基于模板和 LLM 生成执行步骤
-- 自动写入代码、执行 shell 命令并处理构建流程
-- 在命令失败时进行自愈修复
-- 通过截图进行 UI / 结果校验
-- 支持 `windows`、`linux`、`android` 平台适配
+- Parse user requirements into a structured `AppSpec`
+- Generate execution steps from templates and LLM output
+- Write code, run shell commands, and handle build workflows automatically
+- Perform self-healing when commands fail
+- Verify UI and output with screenshots
+- Support `windows`, `linux`, and `android` platform adapters
 
-## 快速开始
+## Quick Start
 
-### 1. 安装依赖
+### 1. Install dependencies
 
 ```bash
 npm install
 ```
 
-### 2. 配置环境变量
+### 2. Configure environment variables
 
 ```bash
 cp .env.example .env
 ```
 
-然后在 `.env` 中填写：
+Then fill in `.env`:
 
 ```env
 ANTHROPIC_API_KEY=your_anthropic_api_key_here
 ```
 
-### 3. 开发运行
+### 3. Run in development
 
 ```bash
 npm run dev
 ```
 
-### 4. 构建并运行
+### 4. Build and run
 
 ```bash
 npm run build
 npm start
 ```
 
-## 当前实际生效的环境变量
+## Active Environment Variables
 
-当前代码中明确读取的变量如下：
+The current codebase explicitly reads these variables:
 
-- `ANTHROPIC_API_KEY`: 必填，Anthropic API Key
-- `DEBUG`: 可选，开启调试输出
-- `ANDROID_ROOT`: 可选，用于优先识别 Android 平台
-- `ANDROID_SERIAL`: 可选，指定 Android 设备序列号
+- `ANTHROPIC_API_KEY`: required, Anthropic API key
+- `DEBUG`: optional, enables debug output
+- `ANDROID_ROOT`: optional, helps prefer Android platform detection
+- `ANDROID_SERIAL`: optional, selects a specific Android device
 
-## 运行时目录
+## Runtime Directories
 
-程序运行时会在用户目录下使用 `~/.ai-app-builder/` 存放数据：
+At runtime, the app stores data under `~/.ai-app-builder/`:
 
-- `~/.ai-app-builder/memory`: 记忆数据
-- `~/.ai-app-builder/config/default-templates.json`: 模板配置
-- `~/.ai-app-builder/projects`: 生成项目输出目录
+- `~/.ai-app-builder/memory`: memory data
+- `~/.ai-app-builder/config/default-templates.json`: template config
+- `~/.ai-app-builder/projects`: generated project output
 
-## 常用脚本
+## Common Scripts
 
 ```bash
 npm run dev
@@ -95,23 +95,23 @@ npm start
 npm test
 ```
 
-## 项目结构
+## Project Structure
 
 ```text
 src/
-  core/       核心流程：规划、执行、记忆、验证
-  llm/        LLM 接口与结构定义
-  platform/   平台适配层
-  tools/      代码生成、文件操作、命令执行、截图等工具
+  core/       Core flow: planning, execution, memory, verification
+  llm/        LLM interfaces and shared types
+  platform/   Platform adapters
+  tools/      Code generation, file operations, command execution, screenshots
 config/
   default-templates.json
 tests/
 ```
 
-## GitHub 发布建议
+## Notes For GitHub
 
-- 保留 `.env.example`，不要提交真实 `.env`
-- `node_modules/`、`dist/`、本地运行产物已通过 `.gitignore` 排除
-- 首次推送前建议先完成一次本地构建验证
-- GitHub 仓库描述与 Topics 建议见 `docs/github-metadata.md`
-- 发首个版本前可先检查 `docs/release-checklist.md`
+- Keep `.env.example`, but never commit a real `.env`
+- `node_modules/`, `dist/`, and local runtime artifacts are already ignored
+- It is recommended to run a local build check before sharing publicly
+- Suggested GitHub description and topics are in `docs/github-metadata.md`
+- A first-release checklist is available in `docs/release-checklist.md`

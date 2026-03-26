@@ -2,7 +2,7 @@
 
 ## Recommended Repository Description
 
-把一句需求变成可运行应用的 AI 开发工具。
+Turn a single requirement into a runnable app with AI.
 
 ## Recommended English Description
 
@@ -27,4 +27,4 @@ AI App Builder helps turn a natural-language requirement into a runnable applica
 
 ## Suggested Social Preview Text
 
-从一句需求开始，自动生成、构建并验证可运行应用。
+Start with one requirement, then generate, build, and verify a runnable app automatically.

@@ -1,7 +1,7 @@
 {
   "name": "ai-app-builder",
   "version": "1.0.0",
-  "description": "把一句需求变成可运行应用的 AI 开发工具。",
+  "description": "Turn a single requirement into a runnable app with AI.",
   "main": "dist/index.js",
   "scripts": {
     "build": "tsc",
