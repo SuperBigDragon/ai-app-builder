@@ -2,6 +2,8 @@
 
 Turn a single requirement into a runnable app with AI.
 
+[English](./README.md) | [中文](./README_zh.md)
+
 AI App Builder takes a natural-language request and walks through spec generation, task planning, code generation, command execution, self-healing, and UI verification to produce a runnable software project.
 
 ## Good Fit For
